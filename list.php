@@ -2,7 +2,7 @@
 
 # DB接続
 require_once('funcs.php');
-$pdo = local_db_connect();
+$pdo = db_connect();
 
 $stmt = $pdo->prepare('SELECT * FROM coffee_logs ORDER BY id DESC');
 $stmt->execute();

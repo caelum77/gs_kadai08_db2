@@ -36,7 +36,7 @@ if ($date === '') {
 
 // DB接続
 require_once('funcs.php');
-$pdo = local_db_connect();
+$pdo = db_connect();
 
 // UPDATE文を準備
 $stmt = $pdo->prepare(

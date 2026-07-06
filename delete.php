@@ -2,7 +2,7 @@
 
 // DB接続
 require_once('funcs.php');
-$pdo = local_db_connect();
+$pdo = db_connect();
 
 // POSTデータ取得
 $data = set_coffee_data();

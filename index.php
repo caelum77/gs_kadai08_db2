@@ -2,7 +2,7 @@
 // データの修正モード用にコード記載
 // GETメソッドでURLに$edit_idがあれば取得し、$isEditをTrueに変更（＝修正モード）
 require_once('funcs.php');
-$pdo = local_db_connect();
+$pdo = db_connect();
 
 $editRow = null;
 $isEdit = false;
