@@ -100,6 +100,7 @@ textarea {
     width: min(100% - 64px, 1480px);
     min-height: calc(100vh - 166px);
     margin: 0 auto;
+    transition: grid-template-columns 220ms ease;
 }
 
 .entry-panel {
@@ -117,12 +118,97 @@ textarea {
     margin-bottom: 40px;
 }
 
+.heading-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 13px;
+}
+
+.heading-top .eyebrow {
+    margin: 0;
+}
+
 .eyebrow {
     margin: 0 0 13px;
     color: var(--blue);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.25em;
+}
+
+.panel-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: var(--blue-dark);
+    background: transparent;
+    border: 1px solid rgba(0, 152, 200, 0.28);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.toggle-icon {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translateX(2px) rotate(225deg);
+    transition: transform 180ms ease;
+}
+
+.panel-toggle:hover,
+.panel-toggle:focus-visible {
+    background: var(--blue-pale);
+    border-color: rgba(0, 152, 200, 0.48);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.page-grid.is-collapsed .toggle-icon {
+    transform: translateX(-2px) rotate(45deg);
+}
+
+@media (min-width: 981px) {
+    .page-grid.is-collapsed {
+        grid-template-columns: 92px minmax(0, 1fr);
+    }
+
+    .page-grid.is-collapsed .entry-panel {
+        padding-right: 18px;
+    }
+
+    .page-grid.is-collapsed .list-panel {
+        padding-left: clamp(24px, 3vw, 48px);
+    }
+
+    .page-grid.is-collapsed .section-heading {
+        margin-bottom: 0;
+    }
+
+    .page-grid.is-collapsed .heading-top {
+        display: grid;
+        justify-items: center;
+        gap: 18px;
+    }
+
+    .page-grid.is-collapsed .heading-top .eyebrow {
+        writing-mode: vertical-rl;
+    }
+
+    .page-grid.is-collapsed #entry-title,
+    .page-grid.is-collapsed .lead,
+    .page-grid.is-collapsed .form-error,
+    .page-grid.is-collapsed .coffee-form {
+        display: none;
+    }
 }
 
 h1,
@@ -507,6 +593,10 @@ button.action-icon {
     .list-panel {
         padding: 52px 0 60px;
         border-right: 0;
+    }
+
+    .panel-toggle {
+        display: none;
     }
 
     .entry-panel {

@@ -42,7 +42,12 @@ if ($editId !== '' && ctype_digit($editId)) {
     <main class="page-grid">
         <section class="entry-panel" aria-labelledby="entry-title">
             <div class="section-heading">
-                <p class="eyebrow">NEW ENTRY</p>
+                <div class="heading-top">
+                    <p class="eyebrow">NEW ENTRY</p>
+                    <button class="panel-toggle" id="panelToggle" type="button" aria-expanded="true" aria-label="登録画面をたたむ">
+                        <span class="toggle-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
                 <h1 id="entry-title">今日の一杯を記録する</h1>
                 <p class="lead">おいしかった記憶を、少しずつ集めていきましょう。</p>
             </div>
@@ -131,5 +136,18 @@ if ($editId !== '' && ctype_digit($editId)) {
         <small>&copy; Coffee Finder 2026</small>
         <span>BREW · TASTE · REMEMBER</span>
     </footer>
+
+    <script>
+        const pageGrid = document.querySelector('.page-grid');
+        const panelToggle = document.querySelector('#panelToggle');
+
+        if (pageGrid && panelToggle) {
+            panelToggle.addEventListener('click', () => {
+                const isCollapsed = pageGrid.classList.toggle('is-collapsed');
+                panelToggle.setAttribute('aria-expanded', String(!isCollapsed));
+                panelToggle.setAttribute('aria-label', isCollapsed ? '登録画面を開く' : '登録画面をたたむ');
+            });
+        }
+    </script>
 </body>
 </html>
