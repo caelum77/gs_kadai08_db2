@@ -383,8 +383,21 @@ tbody tr:focus-within .row-actions {
     text-decoration: none;
 }
 
+.row-actions form {
+    margin: 0;
+}
+
+button.action-text {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    line-height: inherit;
+    appearance: none;
+}
+
 .delete-action {
-    color: #a6473e;
+    color: var(--blue-dark);
 }
 
 .shop-cell {

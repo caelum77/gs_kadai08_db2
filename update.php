@@ -1,14 +1,18 @@
 <?php
 
-// index.php の入力値を $_POST で受け取る
-$id = $_POST['id'] ?? '';
-$shop = preg_replace('/^[\s\p{Z}]+|[\s\p{Z}]+$/u', '', $_POST['shop'] ?? '');
-$date = trim($_POST['date'] ?? '');
-$origin = $_POST['origin'] ?? '';
-$brew = $_POST['brew'] ?? '';
-$price = trim($_POST['price'] ?? '');
-$note = $_POST['note'] ?? '';
-$overall = $_POST['overall'] ?? '';
+// POSTデータ取得
+require_once('funcs.php');
+$data = set_coffee_data();
+
+$id = $data['id'];
+$shop = $data['shop'];
+$date = $data['date'];
+$origin = $data['origin'];
+$brew = $data['brew'];
+$price = $data['price'];
+$note = $data['note'];
+$overall = $data['overall'];
+
 
 if (!ctype_digit($id)) {
     header('Location: index.php');

@@ -37,3 +37,18 @@ function local_db_connect(){
 function h($value){
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
+
+
+// 入力値を$_POST で受け取る＆綺麗にする関数
+function set_coffee_data() {
+    return [
+        'id' => $_POST['id'] ?? '',
+        'shop' => preg_replace('/^[\s\p{Z}]+|[\s\p{Z}]+$/u', '', $_POST['shop'] ?? ''),
+        'date' => trim($_POST['date'] ?? ''),
+        'origin' => $_POST['origin'] ?? '',
+        'brew' => $_POST['brew'] ?? '',
+        'price' => trim($_POST['price'] ?? ''),
+        'note' => $_POST['note'] ?? '',
+        'overall' => $_POST['overall'] ?? '',
+    ];
+}

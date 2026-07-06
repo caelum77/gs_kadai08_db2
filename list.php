@@ -28,8 +28,17 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <tr>
                     <td class="actions-cell">
                         <div class="row-actions" aria-label="<?= h($row['shop']) ?>の操作">
-                            <a class="action-text" href="index.php?edit_id=<?= h($row['id']) ?>">修正</a>
-                            <span class="action-text delete-action">削除</span>
+                            <!-- 修正ボタンを押したら、index.php?edit_id=●に遷移する -->
+                            <a class="action-text" href="index.php?edit_id=<?= h($row['id']) ?>">
+                                修正
+                            </a>
+                            <!-- 削除ボタンを押したら、delete.php に id をPOSTで送る -->
+                            <form method="post" action="delete.php" onsubmit="return confirm('本当にこの一杯を削除しますか？');">
+                                <input type="hidden" name="id" value="<?= h($row['id']) ?>">
+                                <button type="submit" class="action-text">
+                                    削除
+                                </button>
+                            </form>
                         </div>
                     </td>
                     <td class="shop-cell"><?= h($row['shop']) ?></td>
